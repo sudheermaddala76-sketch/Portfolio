@@ -1,8 +1,8 @@
-const VITE_API_URL = (window.API_URL || 'https://sudheer-portfolio-api.onrender.com').replace(/\/$/, '');
-const API = VITE_API_URL;
+const API_URL = 'https://my-portfolio-backend-yiki.onrender.com';
+const API = API_URL;
 document.getElementById('year').textContent = new Date().getFullYear();
 
-fetch(`${VITE_API_URL}/api/users`)
+fetch(`${API_URL}/api/users`)
   .then(response => {
     if (!response.ok) throw new Error(`Users request failed (${response.status})`);
     return response.json();
