@@ -1,0 +1,196 @@
+# Sudheer Maddala – Portfolio
+
+A responsive personal portfolio website showcasing my education, technical skills, projects, and professional experience. The project includes a static frontend and an Express API for project data and contact-form emails.
+
+## Features
+
+- Responsive desktop and mobile design
+- About, education, skills, projects, and contact sections
+- Projects loaded dynamically through an Express API
+- Working contact form with email delivery
+- Input validation and rate limiting
+- Honeypot protection against automated spam
+- Local JSON storage for submitted messages
+- Separate development and production API configuration
+- Static client deployment support
+
+## Tech Stack
+
+**Frontend**
+
+- HTML5
+- CSS3
+- JavaScript
+- Vite
+
+**Backend**
+
+- Node.js
+- Express
+- Nodemailer
+- dotenv
+- CORS
+
+## Project Structure
+
+```text
+portfolio/
+├── client/
+│   ├── assets/
+│   ├── index.html
+│   ├── styles.css
+│   ├── script.js
+│   ├── config.js
+│   ├── vite.config.js
+│   └── package.json
+└── server/
+    ├── data/
+    │   └── projects.json
+    ├── server.js
+    ├── package.json
+    └── .env
+```
+
+## Installation and Setup
+
+### Prerequisites
+
+- Node.js 18 or newer
+- npm
+- An SMTP email account
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/sudheermaddala76-sketch/protfolio.git
+cd protfolio/portfolio
+```
+
+### 2. Configure the backend
+
+Create `server/.env`:
+
+```env
+PORT=5000
+CLIENT_ORIGIN=http://localhost:5173
+
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_USER=your-email@gmail.com
+SMTP_PASS=your-google-app-password
+CONTACT_EMAIL=your-email@gmail.com
+```
+
+> Use a Gmail app password instead of your regular account password.
+
+### 3. Start the API
+
+Open a terminal:
+
+```bash
+cd server
+npm install
+npm run dev
+```
+
+The API runs at:
+
+```text
+http://localhost:5000
+```
+
+### 4. Start the frontend
+
+Open another terminal:
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+The portfolio runs at:
+
+```text
+http://localhost:5173
+```
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/health` | Checks server and email status |
+| `GET` | `/api/projects` | Returns portfolio projects |
+| `POST` | `/api/contact` | Sends and archives a contact message |
+
+### Contact Request Example
+
+```json
+{
+  "name": "John Doe",
+  "email": "john@example.com",
+  "message": "Hello, I would like to discuss a project.",
+  "website": ""
+}
+```
+
+## Customization
+
+- Update personal text, education, and skills in `client/index.html`
+- Modify styles in `client/styles.css`
+- Update frontend behavior in `client/script.js`
+- Add or edit projects in `server/data/projects.json`
+- Replace images in `client/assets/`:
+  - `hero.png`
+  - `about.png`
+  - `contact.png`
+- Configure API URLs in `client/config.js`
+
+## Production Deployment
+
+### Frontend
+
+Build the static frontend:
+
+```bash
+cd client
+npm run build
+```
+
+Deploy the generated `dist/` directory to Vercel, Netlify, or GitHub Pages.
+
+Set the deployed API URL in `client/config.js`:
+
+```javascript
+window.API_URL = "https://your-api-domain.com";
+```
+
+### Backend
+
+Deploy the `server/` directory to Render, Railway, or another Node.js hosting service.
+
+Configure these environment variables on the server:
+
+```env
+CLIENT_ORIGIN=https://your-frontend-domain.com
+PORT=5000
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_USER=your-email@gmail.com
+SMTP_PASS=your-app-password
+CONTACT_EMAIL=your-email@gmail.com
+```
+
+Allow at least one frontend origin when deploying across separate domains.
+
+## Contact
+
+- **Email:** `sudheer.maddala76@gmail.com`
+- **GitHub:** [sudheermaddala76-sketch](https://github.com/sudheermaddala76-sketch)
+- **LinkedIn:** [Sudheer Maddala](https://www.linkedin.com/in/sudheer-maddala)
+
+## License
+
+This project is available for personal portfolio and educational use.

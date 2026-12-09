@@ -1,0 +1,42 @@
+[
+  {
+    "title": "CareerBridge",
+    "subtitle": "Smart Alumni Networking & Career Guidance Platform",
+    "category": "Resume Project",
+    "description": "Developed a three-tier networking platform connecting students, alumni, and organizations for mentorship, career guidance, and recruitment opportunities. Integrated an AI-powered interviewer and career guidance chatbot with role-based access management.",
+    "technologies": ["React.js", "TypeScript", "NestJS", "Prisma ORM", "CASL", "AI Integration"],
+    "link": "",
+    "theme": "career",
+    "mark": "CB"
+  },
+  {
+    "title": "CourseWhiz",
+    "subtitle": "AI-Powered Smart Learning Platform",
+    "category": "Resume Project",
+    "description": "Built an AI-powered learning platform that lets students upload PDFs and generate intelligent answers, quizzes, questions, and flashcards. Integrated Generative AI, vector embeddings, and intelligent content retrieval to provide personalized learning experiences.",
+    "technologies": ["React.js", "Node.js", "Express.js", "MongoDB", "Generative AI", "Vector Embeddings"],
+    "link": "",
+    "theme": "learning",
+    "mark": "CW"
+  },
+  {
+    "title": "Gmail Automated Workflow",
+    "subtitle": "Intelligent Email Automation System",
+    "category": "Additional Project",
+    "description": "Designed an automated email workflow to simplify email management by processing incoming emails, identifying relevant information, and automating repetitive email-related tasks. Aims to improve productivity, reduce manual work, and streamline communication.",
+    "technologies": ["Gmail", "Workflow Automation", "AI Integration (if implemented)"],
+    "link": "",
+    "theme": "workflow",
+    "mark": "G"
+  },
+  {
+    "title": "SentinelConnect",
+    "subtitle": "AI-Powered Cold Case Recognition Using Modus Operandi",
+    "category": "Additional Project",
+    "description": "Proposed an AI-powered investigation support system that analyzes historical crime records and identifies similarities between unsolved cases using Modus Operandi (MO) patterns. Uses Retrieval-Augmented Generation (RAG) to retrieve relevant case information and assist investigators in discovering potential connections between cold cases.",
+    "technologies": ["Python", "Agentic AI", "RAG", "Gemini API", "Pinecone", "MongoDB", "Qdrant"],
+    "link": "",
+    "theme": "sentinel",
+    "mark": "SC"
+  }
+]
