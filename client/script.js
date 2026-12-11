@@ -1,4 +1,4 @@
-const API_URL = 'https://protfolio-m0d0.onrender.com';
+const API_URL = 'https://my-portfolio-backend-yiki.onrender.com';
 const API = API_URL;
 document.getElementById('year').textContent = new Date().getFullYear();
 
