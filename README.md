@@ -57,7 +57,7 @@ portfolio/
 
 - Node.js 18 or newer
 - npm
-- An SMTP email account
+- A Resend account and API key
 
 ### 1. Clone the repository
 
@@ -74,15 +74,11 @@ Create `server/.env`:
 PORT=5000
 CLIENT_ORIGIN=http://localhost:5173
 
-SMTP_HOST=smtp.gmail.com
-SMTP_PORT=587
-SMTP_SECURE=false
-SMTP_USER=your-email@gmail.com
-SMTP_PASS=your-google-app-password
+RESEND_API_KEY=re_your_api_key
 CONTACT_EMAIL=your-email@gmail.com
 ```
 
-> Use a Gmail app password instead of your regular account password.
+The code uses Resend's `onboarding@resend.dev` test sender, which can send only to the email address verified on your Resend account. Set `CONTACT_EMAIL` to that address. For production delivery to other recipients, verify a domain in Resend and change the `from` address in `server.js` to an address on that domain. Keep the API key private and never commit `server/.env`.
 
 ### 3. Start the API
 
@@ -175,11 +171,7 @@ Configure these environment variables on the server:
 ```env
 CLIENT_ORIGIN=https://your-frontend-domain.com
 PORT=5000
-SMTP_HOST=smtp.gmail.com
-SMTP_PORT=587
-SMTP_SECURE=false
-SMTP_USER=your-email@gmail.com
-SMTP_PASS=your-app-password
+RESEND_API_KEY=re_your_api_key
 CONTACT_EMAIL=your-email@gmail.com
 ```
 

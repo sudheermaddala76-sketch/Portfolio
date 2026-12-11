@@ -3,24 +3,12 @@ const path = require('path');
 const fs = require('fs/promises');
 const express = require('express');
 const cors = require('cors');
-const nodemailer = require('nodemailer');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
 const origins = (process.env.CLIENT_ORIGIN || '').split(',').map(s => s.trim()).filter(Boolean);
-const smtpPort = Number(process.env.SMTP_PORT || 587);
-const smtpUser = process.env.SMTP_USER || '';
-const smtpPass = process.env.SMTP_PASS || '';
+const resendApiKey = process.env.RESEND_API_KEY || '';
 const contactEmail = process.env.CONTACT_EMAIL || 'sudheer.maddala76@gmail.com';
-const mailer = smtpUser && smtpPass && smtpPass !== 'replace-with-google-app-password' &&
-  Number.isInteger(smtpPort) && smtpPort > 0 && smtpPort <= 65535
-  ? nodemailer.createTransport({
-      host: process.env.SMTP_HOST || 'smtp.gmail.com',
-      port: smtpPort,
-      secure: process.env.SMTP_SECURE === 'true',
-      auth: { user: smtpUser, pass: smtpPass }
-    })
-  : null;
 
 app.use(cors({ origin: origins.length ? origins : true }));
 app.use(express.json({ limit: '10kb' }));
@@ -35,7 +23,12 @@ function limited(ip) {
   return recent.length > 5;
 }
 
-app.get('/api/health', (_req, res) => res.json({ ok: true, emailConfigured: Boolean(mailer) }));
+app.get('/api/health', (_req, res) => {
+  res.json({
+    ok: true,
+    emailConfigured: Boolean(resendApiKey)
+  });
+});
 
 app.get('/api/projects', async (_req, res) => {
   try {
@@ -56,20 +49,41 @@ app.post('/api/contact', async (req, res) => {
     return res.status(400).json({ error: 'Name, valid email and message are required.' });
   if (name.length > 80 || email.length > 120 || message.length > 2000)
     return res.status(400).json({ error: 'Input too long.' });
-  if (!mailer) return res.status(503).json({ error: 'Email delivery is not configured on the server yet.' });
+  if (!resendApiKey) {
+    return res.status(503).json({
+      error: 'Email API is not configured.'
+    });
+  }
 
   const entry = { name: name.trim(), email: email.trim(), message: message.trim(), at: new Date().toISOString() };
   try {
-    await mailer.sendMail({
-      from: smtpUser,
-      to: contactEmail,
-      replyTo: entry.email,
-      subject: 'New portfolio contact form message',
-      text: `Name: ${entry.name}\nEmail: ${entry.email}\n\nMessage:\n${entry.message}`
+    const response = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${resendApiKey}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        from: 'Portfolio Contact <onboarding@resend.dev>',
+        to: [contactEmail],
+        reply_to: entry.email,
+        subject: 'New portfolio contact form message',
+        text: `Name: ${entry.name}\nEmail: ${entry.email}\n\nMessage:\n${entry.message}`
+      })
     });
+    const result = await response.json();
+    if (!response.ok) {
+      console.error('Resend API error:', result);
+      return res.status(502).json({
+        error: 'Could not deliver the message. Please try again.'
+      });
+    }
+    console.log('Email sent successfully:', result.id);
   } catch (error) {
     console.error('Could not send portfolio contact email:', error);
-    return res.status(502).json({ error: 'Could not deliver the message. Please try again or email me directly.' });
+    return res.status(502).json({
+      error: 'Email service connection failed.'
+    });
   }
 
   try {
@@ -92,6 +106,6 @@ app.post('/api/contact', async (req, res) => {
 
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`Server running on port ${PORT}`);
-  console.log(`Email delivery ${mailer ? 'configured' : 'not configured'}`);
+  console.log(`Email delivery ${resendApiKey ? 'configured' : 'not configured'}`);
 });
 
