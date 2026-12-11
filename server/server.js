@@ -95,6 +95,3 @@ app.listen(PORT, '0.0.0.0', () => {
   console.log(`Email delivery ${mailer ? 'configured' : 'not configured'}`);
 });
 
-
-const cors = require("cors");
-
