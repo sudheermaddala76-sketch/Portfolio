@@ -2,6 +2,10 @@
 
 A responsive personal portfolio website showcasing my education, technical skills, projects, and professional experience. The project includes a static frontend and an Express API for project data and contact-form emails.
 
+## Live Demo
+
+[https://portfolio-two-teal-lxtt6pe9mz.vercel.app](https://portfolio-two-teal-lxtt6pe9mz.vercel.app)
+
 ## Features
 
 - Responsive desktop and mobile design
@@ -27,7 +31,7 @@ A responsive personal portfolio website showcasing my education, technical skill
 
 - Node.js
 - Express
-- Nodemailer
+- Resend HTTPS API
 - dotenv
 - CORS
 
@@ -62,8 +66,8 @@ portfolio/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/sudheermaddala76-sketch/protfolio.git
-cd protfolio/portfolio
+git clone https://github.com/sudheermaddala76-sketch/Portfolio.git
+cd Portfolio/portfolio
 ```
 
 ### 2. Configure the backend
@@ -162,6 +166,8 @@ Set the deployed API URL in `client/config.js`:
 window.API_URL = "https://your-api-domain.com";
 ```
 
+The current portfolio frontend is deployed at [portfolio-two-teal-lxtt6pe9mz.vercel.app](https://portfolio-two-teal-lxtt6pe9mz.vercel.app).
+
 ### Backend
 
 Deploy the `server/` directory to Render, Railway, or another Node.js hosting service.
@@ -179,9 +185,11 @@ Allow at least one frontend origin when deploying across separate domains.
 
 ## Contact
 
+- **Portfolio:** [portfolio-two-teal-lxtt6pe9mz.vercel.app](https://portfolio-two-teal-lxtt6pe9mz.vercel.app)
 - **Email:** `sudheer.maddala76@gmail.com`
 - **GitHub:** [sudheermaddala76-sketch](https://github.com/sudheermaddala76-sketch)
-- **LinkedIn:** [Sudheer Maddala](https://www.linkedin.com/in/sudheer-maddala)
+- **LinkedIn:** [Sudheer Maddala](https://www.linkedin.com/in/sudheer1036/)
+- **WhatsApp:** [+91 99481 47333](https://wa.me/919948147333)
 
 ## License
 
