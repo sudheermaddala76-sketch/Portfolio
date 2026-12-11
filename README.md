@@ -4,8 +4,8 @@ A responsive personal portfolio website showcasing my education, technical skill
 
 ## Live Demo
 
-- **Frontend (Vercel):** [portfolio-two-teal-lxtt6pe9mz.vercel.app](https://portfolio-two-teal-lxtt6pe9mz.vercel.app)
-- **Backend API (Render):** [my-portfolio-backend-yiki.onrender.com](https://my-portfolio-backend-yiki.onrender.com)
+PROJECT DEMO LINK:** [portfolio-two-teal-lxtt6pe9mz.vercel.app](https://portfolio-two-teal-lxtt6pe9mz.vercel.app)
+
 
 ## Features
 
