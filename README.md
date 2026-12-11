@@ -4,19 +4,19 @@ A responsive personal portfolio website showcasing my education, technical skill
 
 ## Live Demo
 
-[https://portfolio-two-teal-lxtt6pe9mz.vercel.app](https://portfolio-two-teal-lxtt6pe9mz.vercel.app)
+- **Frontend (Vercel):** [portfolio-two-teal-lxtt6pe9mz.vercel.app](https://portfolio-two-teal-lxtt6pe9mz.vercel.app)
+- **Backend API (Render):** [my-portfolio-backend-yiki.onrender.com](https://my-portfolio-backend-yiki.onrender.com)
 
 ## Features
 
 - Responsive desktop and mobile design
 - About, education, skills, projects, and contact sections
 - Projects loaded dynamically through an Express API
-- Working contact form with email delivery
+- Working contact form using the Resend HTTPS API
 - Input validation and rate limiting
 - Honeypot protection against automated spam
 - Local JSON storage for submitted messages
-- Separate development and production API configuration
-- Static client deployment support
+- Frontend hosted on Vercel and backend hosted on Render
 
 ## Tech Stack
 
@@ -38,7 +38,7 @@ A responsive personal portfolio website showcasing my education, technical skill
 ## Project Structure
 
 ```text
-portfolio/
+Portfolio/
 ├── client/
 │   ├── assets/
 │   ├── index.html
@@ -67,7 +67,7 @@ portfolio/
 
 ```bash
 git clone https://github.com/sudheermaddala76-sketch/Portfolio.git
-cd Portfolio/portfolio
+cd Portfolio
 ```
 
 ### 2. Configure the backend
@@ -82,11 +82,9 @@ RESEND_API_KEY=re_your_api_key
 CONTACT_EMAIL=your-email@gmail.com
 ```
 
-The code uses Resend's `onboarding@resend.dev` test sender, which can send only to the email address verified on your Resend account. Set `CONTACT_EMAIL` to that address. For production delivery to other recipients, verify a domain in Resend and change the `from` address in `server.js` to an address on that domain. Keep the API key private and never commit `server/.env`.
+The server sends contact emails through the Resend HTTPS API. It uses Resend's `onboarding@resend.dev` test sender, which can send only to the email address verified on the Resend account. Set `CONTACT_EMAIL` to that address. For production delivery to other recipients, verify a domain in Resend and change the `from` address in `server/server.js` to an address on that domain. Keep the API key private and never commit `server/.env`.
 
 ### 3. Start the API
-
-Open a terminal:
 
 ```bash
 cd server
@@ -94,7 +92,7 @@ npm install
 npm run dev
 ```
 
-The API runs at:
+The API runs locally at:
 
 ```text
 http://localhost:5000
@@ -110,7 +108,7 @@ npm install
 npm run dev
 ```
 
-The portfolio runs at:
+The portfolio runs locally at:
 
 ```text
 http://localhost:5173
@@ -120,9 +118,9 @@ http://localhost:5173
 
 | Method | Endpoint | Description |
 |---|---|---|
-| `GET` | `/api/health` | Checks server and email status |
+| `GET` | `/api/health` | Checks server and email configuration status |
 | `GET` | `/api/projects` | Returns portfolio projects |
-| `POST` | `/api/contact` | Sends and archives a contact message |
+| `POST` | `/api/contact` | Delivers a contact message through Resend and archives it |
 
 ### Contact Request Example
 
@@ -145,43 +143,42 @@ http://localhost:5173
   - `hero.png`
   - `about.png`
   - `contact.png`
-- Configure API URLs in `client/config.js`
+- Update the API URL in `client/script.js` when deploying the backend to a new host
 
 ## Production Deployment
 
-### Frontend
+### Frontend on Vercel
 
-Build the static frontend:
+The Vercel deployment is:
+
+[https://portfolio-two-teal-lxtt6pe9mz.vercel.app](https://portfolio-two-teal-lxtt6pe9mz.vercel.app)
+
+Build and deploy the `client/` application:
 
 ```bash
 cd client
+npm install
 npm run build
 ```
 
-Deploy the generated `dist/` directory to Vercel, Netlify, or GitHub Pages.
+The frontend should point to the deployed Render API URL.
 
-Set the deployed API URL in `client/config.js`:
+### Backend on Render
 
-```javascript
-window.API_URL = "https://your-api-domain.com";
-```
+The Render API is:
 
-The current portfolio frontend is deployed at [portfolio-two-teal-lxtt6pe9mz.vercel.app](https://portfolio-two-teal-lxtt6pe9mz.vercel.app).
+[https://my-portfolio-backend-yiki.onrender.com](https://my-portfolio-backend-yiki.onrender.com)
 
-### Backend
-
-Deploy the `server/` directory to Render, Railway, or another Node.js hosting service.
-
-Configure these environment variables on the server:
+Configure these environment variables on Render:
 
 ```env
-CLIENT_ORIGIN=https://your-frontend-domain.com
+CLIENT_ORIGIN=https://portfolio-two-teal-lxtt6pe9mz.vercel.app
 PORT=5000
 RESEND_API_KEY=re_your_api_key
 CONTACT_EMAIL=your-email@gmail.com
 ```
 
-Allow at least one frontend origin when deploying across separate domains.
+Use one or more comma-separated frontend origins in `CLIENT_ORIGIN` when the frontend is served from additional domains.
 
 ## Contact
 
